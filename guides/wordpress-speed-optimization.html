@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Speed Optimization: The Stack I Use in 2026 | builtbytony</title>
+<meta name="description" content="A layer-by-layer WordPress speed stack for 2026: hosting, PHP, Redis, theme, page cache, script control, images, fonts, Cloudflare and database, with exact settings and code.">
+<meta name="author" content="Tony Chadrawy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WordPress Speed Optimization: The Stack I Use in 2026">
+<meta property="og:description" content="Fix the layers in order, hosting first. Exact settings, code snippets and a pre-launch checklist.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "WordPress Speed Optimization: The Stack I Use in 2026",
+  "description": "A layer-by-layer WordPress speed stack: hosting, PHP, Redis, theme, page cache, script control, images, fonts, Cloudflare and database.",
+  "author": {"@type": "Person", "name": "Tony Chadrawy", "alternateName": "builtbytony"},
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "proficiencyLevel": "Intermediate"
+}
+</script>
+<style>
+:root{
+  --bg:#0b0d10;--panel:#12161b;--panel2:#171c22;--line:#232a32;
+  --text:#e7ebef;--muted:#9aa5b1;--accent:#3ee0a0;--accent2:#59a8ff;--warn:#ffb84d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);z-index:10}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:700;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.crumbs{font-size:14px;color:var(--muted)}
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);border:1px solid rgba(62,224,160,.35);padding:7px 10px;border-radius:999px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:20px 0 16px;letter-spacing:-1px;max-width:880px}
+.lede{font-size:20px;color:var(--muted);max-width:760px;margin:0}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:56px;padding:48px 0 80px}
+nav.toc{position:sticky;top:84px;align-self:start;font-size:14px}
+nav.toc p{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t;margin:0 0 9px}
+nav.toc a{color:var(--muted);display:block}
+nav.toc a:before{content:counter(t,decimal-leading-zero) "  ";font-family:var(--mono);color:#4b5561}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+article{min-width:0}
+article h2{font-size:30px;line-height:1.2;letter-spacing:-.5px;margin:64px 0 14px;scroll-margin-top:80px}
+article h2:first-child{margin-top:0}
+article h2 .n{font:600 14px var(--mono);color:var(--accent);display:block;margin-bottom:8px;letter-spacing:1px}
+article h3{font-size:20px;margin:32px 0 8px}
+article p,article li{color:#cfd6dd}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+strong{color:var(--text)}
+code{font:14.5px var(--mono);background:var(--panel2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:#d7e3ee}
+.code{position:relative;margin:18px 0 22px}
+.code pre{margin:0;background:#0f1317;border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow:auto;font:14px/1.6 var(--mono);color:#cfe3f5}
+.code .lbl{position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 8px;font:600 11px var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.code button{position:absolute;top:10px;right:10px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:6px;font:600 12px var(--sans);padding:6px 10px;cursor:pointer}
+.code button:hover{color:var(--text);border-color:#3a4450}
+.c{color:#6b7784}
+.stack{display:grid;gap:10px;margin:26px 0}
+.layer{display:grid;grid-template-columns:44px 170px 1fr;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.layer .num{font:700 15px var(--mono);color:var(--accent)}
+.layer .name{font-weight:700}
+.layer .pick{color:var(--muted);font-size:15px}
+.layer .pick b{color:var(--text);font-weight:600}
+.callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);padding:16px 20px;border-radius:8px;margin:22px 0}
+.callout.warn{border-left-color:var(--warn)}
+.callout p{margin:0}
+.callout .h{font:600 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.callout.warn .h{color:var(--warn)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:var(--panel)}
+td{color:#cfd6dd}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl table{margin:0}
+.tbl tr:last-child td{border-bottom:0}
+.good{color:var(--accent);font-weight:600}
+.checklist{list-style:none;padding:0}
+.checklist li{position:relative;padding-left:32px;margin:10px 0}
+.checklist li:before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border:1.5px solid var(--accent);border-radius:5px}
+.cta{margin-top:64px;background:linear-gradient(135deg,#12201a,#121820);border:1px solid #1f3a2e;border-radius:16px;padding:32px}
+.cta h3{margin:0 0 8px;font-size:24px}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#06140e;font-weight:700;padding:12px 20px;border-radius:10px}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .layer{grid-template-columns:32px 1fr}
+  .layer .pick{grid-column:2}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">builtby<span>tony</span></a>
+    <div class="crumbs"><a href="../index.html#guides">Guides</a> / WordPress speed</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Guide · WordPress performance</span>
+    <h1>WordPress Speed Optimization: The Stack I Use in 2026</h1>
+    <p class="lede">Most slow WordPress sites do not need another plugin. They need the layers fixed in the right order. This is the exact stack and settings I use on client sites, from the server up to the browser.</p>
+    <div class="meta">
+      <div>By <b>Tony Chadrawy</b></div>
+      <div>Updated <b>December 2026</b></div>
+      <div>Read time <b>14 min</b></div>
+      <div>Level <b>Intermediate</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#stack">The stack at a glance</a></li>
+      <li><a href="#measure">Measure first</a></li>
+      <li><a href="#hosting">Hosting and PHP</a></li>
+      <li><a href="#redis">Object cache (Redis)</a></li>
+      <li><a href="#theme">Theme and builder</a></li>
+      <li><a href="#cache">Page cache and front end</a></li>
+      <li><a href="#scripts">Script control</a></li>
+      <li><a href="#images">Images and LCP</a></li>
+      <li><a href="#fonts">Fonts</a></li>
+      <li><a href="#cdn">Cloudflare edge</a></li>
+      <li><a href="#database">Database and cron</a></li>
+      <li><a href="#woo">WooCommerce rules</a></li>
+      <li><a href="#checklist">Launch checklist</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="stack"><span class="n">01</span>The stack at a glance</h2>
+    <p>A fast WordPress site is a stack, not a setting. Each layer has one job, and a problem in a lower layer cannot be fixed by a plugin in a higher one. A slow server with a perfect cache plugin is still a slow server for every logged in user, every cart, and every uncached page.</p>
+
+    <div class="stack">
+      <div class="layer"><div class="num">01</div><div class="name">Hosting</div><div class="pick"><b>NVMe VPS or managed host</b>, PHP 8.3 or 8.4, OPcache, HTTP/3</div></div>
+      <div class="layer"><div class="num">02</div><div class="name">Object cache</div><div class="pick"><b>Redis</b> + Redis Object Cache plugin</div></div>
+      <div class="layer"><div class="num">03</div><div class="name">Theme</div><div class="pick"><b>GeneratePress, Kadence</b> or a lean block theme</div></div>
+      <div class="layer"><div class="num">04</div><div class="name">Page cache</div><div class="pick"><b>FlyingPress</b> (Apache/Nginx) or <b>LiteSpeed Cache</b> (LiteSpeed host). One only.</div></div>
+      <div class="layer"><div class="num">05</div><div class="name">Script control</div><div class="pick"><b>Perfmatters</b> for per-page script unloading and bloat removal</div></div>
+      <div class="layer"><div class="num">06</div><div class="name">Images</div><div class="pick"><b>AVIF / WebP</b> via ShortPixel or your cache plugin's image CDN</div></div>
+      <div class="layer"><div class="num">07</div><div class="name">Edge</div><div class="pick"><b>Cloudflare</b> with HTML cache rules or APO</div></div>
+      <div class="layer"><div class="num">08</div><div class="name">Database</div><div class="pick">Autoload under control, revisions capped, <b>real server cron</b></div></div>
+    </div>
+
+    <div class="callout">
+      <span class="h">The rule</span>
+      <p>Fix top-down. Install one tool at a time and re-test after each one. If you add three plugins at once and the layout breaks, you will not know which one did it.</p>
+    </div>
+
+    <h2 id="measure"><span class="n">02</span>Measure first</h2>
+    <p>Lab scores and real users are two different things. A site can score 98 in Lighthouse on a fast desktop and still fail Core Web Vitals for visitors on mid-range Android phones. Optimize for field data.</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Metric</th><th>Good</th><th>What usually breaks it on WordPress</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LCP</strong> Largest Contentful Paint</td><td class="good">≤ 2.5 s</td><td>Slow TTFB, lazy-loaded hero image, render-blocking CSS, web fonts</td></tr>
+        <tr><td><strong>INP</strong> Interaction to Next Paint</td><td class="good">≤ 200 ms</td><td>Third-party scripts, chat widgets, heavy sliders, builder JS</td></tr>
+        <tr><td><strong>CLS</strong> Cumulative Layout Shift</td><td class="good">≤ 0.1</td><td>Images without dimensions, late banners, font swaps, ads</td></tr>
+        <tr><td><strong>TTFB</strong> Time to First Byte</td><td class="good">≤ 0.8 s</td><td>Weak hosting, no page cache, no object cache, bloated autoload</td></tr>
+      </tbody>
+    </table></div>
+    <p>Thresholds are judged at the 75th percentile of real visits. My tools:</p>
+    <ul>
+      <li><strong>PageSpeed Insights</strong>: read the top section (real user data) before the Lighthouse score.</li>
+      <li><strong>Search Console, Core Web Vitals report</strong>: which URL groups fail, on mobile and desktop.</li>
+      <li><strong>WebPageTest</strong>: waterfall and filmstrip, to see what actually blocks the first render.</li>
+      <li><strong>Query Monitor</strong> (plugin, staging only): slow queries, heavy hooks, and which plugin causes them.</li>
+    </ul>
+    <p>Record a baseline for 3 to 5 key templates (home, a post, a category, a product, checkout) before touching anything.</p>
+
+    <h2 id="hosting"><span class="n">03</span>Hosting and PHP</h2>
+    <p>Hosting is the biggest single lever, because it sets the speed of every request the cache cannot serve. Cheap shared hosting is where most "my site is slow" tickets start.</p>
+    <ul>
+      <li><strong>Server:</strong> NVMe storage, dedicated vCPU where possible, a data center close to your main audience.</li>
+      <li><strong>PHP:</strong> 8.3 is the current WordPress recommendation, and 8.4 runs well on maintained plugins. Test on staging, then switch. Anything on PHP 7.x or 8.1 is leaving free speed on the table.</li>
+      <li><strong>OPcache:</strong> must be on. Most good hosts enable it by default.</li>
+      <li><strong>HTTP/3 and Brotli:</strong> on at the server or via Cloudflare.</li>
+      <li><strong>Database:</strong> MariaDB 10.11+ or MySQL 8.</li>
+    </ul>
+    <div class="callout warn">
+      <span class="h">Honest note</span>
+      <p>If TTFB on an uncached page (add <code>?nocache=1</code> or test while logged in) is above 1.5 s, stop and fix hosting first. No front-end plugin will save it.</p>
+    </div>
+
+    <h2 id="redis"><span class="n">04</span>Object cache (Redis)</h2>
+    <p>WordPress re-runs the same option and meta queries on every request. A persistent object cache stores those results in memory between requests. This is the layer that speeds up the admin, logged in users, WooCommerce carts and every page the page cache skips.</p>
+    <ol>
+      <li>Enable Redis on the server (most managed hosts have a toggle).</li>
+      <li>Add the constants below to <code>wp-config.php</code>, above the "That's all, stop editing" line.</li>
+      <li>Install the free <strong>Redis Object Cache</strong> plugin and click Enable.</li>
+    </ol>
+    <div class="code"><span class="lbl">wp-config.php</span><button data-copy>Copy</button><pre>define( 'WP_REDIS_HOST', '127.0.0.1' );
+define( 'WP_REDIS_PORT', 6379 );
+define( 'WP_REDIS_DATABASE', 0 );
+define( 'WP_REDIS_TIMEOUT', 1 );
+define( 'WP_REDIS_READ_TIMEOUT', 1 );
+<span class="c">// Unique per site if several sites share one Redis server</span>
+define( 'WP_CACHE_KEY_SALT', 'clientname_' );</pre></div>
+
+    <h2 id="theme"><span class="n">05</span>Theme and builder</h2>
+    <p>The theme decides how much CSS, JS and DOM every page ships before any optimization runs. A lean theme makes everything below easier.</p>
+    <ul>
+      <li><strong>Best:</strong> GeneratePress or Kadence, or a block theme built with core blocks.</li>
+      <li><strong>If the site is on Elementor:</strong> do not rebuild by default. Turn on its built-in performance features (optimized markup, improved CSS loading, element caching), remove unused widgets and add-on packs, and keep the DOM under roughly 1,500 nodes per page.</li>
+      <li><strong>Avoid:</strong> multipurpose themes with bundled sliders, page builders inside page builders, and one add-on plugin per widget.</li>
+    </ul>
+
+    <h2 id="cache"><span class="n">06</span>Page cache and front end</h2>
+    <p>Pick the cache plugin that matches your server. Run exactly one. Two page caches fight each other and create stale or broken pages.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Server</th><th>Use</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>LiteSpeed / OpenLiteSpeed</td><td><strong>LiteSpeed Cache</strong> (free)</td><td>Server-level cache, much faster than PHP-level caching</td></tr>
+        <tr><td>Apache or Nginx</td><td><strong>FlyingPress</strong></td><td>Best real-world Core Web Vitals results in my tests, clean defaults</td></tr>
+        <tr><td>Host with built-in cache (Kinsta, WP Engine, Rocket.net)</td><td>Host cache + <strong>Perfmatters</strong></td><td>Do not add a second page cache on top of the host's</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Settings I turn on</h3>
+    <ul>
+      <li>Page cache with preload (cache warming) for the sitemap.</li>
+      <li>Remove unused CSS / generate used CSS per page. Test every template after enabling.</li>
+      <li>Delay JavaScript until interaction for third parties: analytics, pixels, chat, reviews widgets.</li>
+      <li>Lazy load images, iframes and YouTube embeds (with a placeholder thumbnail), but <strong>not</strong> the first image on the page.</li>
+      <li>Minify CSS and JS. Do not combine files on HTTP/2 or HTTP/3, it usually hurts.</li>
+    </ul>
+    <div class="callout warn">
+      <span class="h">Common mistake</span>
+      <p>Delaying all JS breaks menus, sliders and forms above the fold. Exclude the theme's core script and anything visible on first screen, then delay the rest.</p>
+    </div>
+
+    <h2 id="scripts"><span class="n">07</span>Script control</h2>
+    <p>Plugins load their CSS and JS on every page, even where they are not used. A contact form plugin on the blog, a slider on checkout, WooCommerce scripts on the About page. Perfmatters' Script Manager lets you unload them per page or per post type.</p>
+    <ul>
+      <li>Disable emojis, embeds, XML-RPC, dashicons for logged out users, and the jQuery Migrate script if nothing needs it.</li>
+      <li>Unload form plugins everywhere except pages with forms.</li>
+      <li>Unload WooCommerce cart fragments and scripts on non-shop pages (see the WooCommerce section).</li>
+      <li>Limit post revisions and set Heartbeat to 60 seconds or disable it on the front end.</li>
+    </ul>
+    <p>If you prefer code over a plugin, the basics fit in one must-use plugin:</p>
+    <div class="code"><span class="lbl">wp-content/mu-plugins/speed-basics.php</span><button data-copy>Copy</button><pre>&lt;?php
+<span class="c">/* Plugin Name: Speed Basics */</span>
+
+<span class="c">// Remove emoji scripts and styles</span>
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+remove_action( 'admin_print_styles', 'print_emoji_styles' );
+
+<span class="c">// Remove oEmbed discovery and the embed script</span>
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+add_action( 'wp_footer', function () {
+    wp_deregister_script( 'wp-embed' );
+} );
+
+<span class="c">// Disable XML-RPC</span>
+add_filter( 'xmlrpc_enabled', '__return_false' );
+
+<span class="c">// Dashicons only for logged in users</span>
+add_action( 'wp_enqueue_scripts', function () {
+    if ( ! is_user_logged_in() ) {
+        wp_deregister_style( 'dashicons' );
+    }
+} );
+
+<span class="c">// Slow down Heartbeat</span>
+add_filter( 'heartbeat_settings', function ( $s ) {
+    $s['interval'] = 60;
+    return $s;
+} );</pre></div>
+
+    <h2 id="images"><span class="n">08</span>Images and LCP</h2>
+    <p>On most WordPress pages the LCP element is an image: the hero, the featured image, or the first product photo. Getting that one image right moves LCP more than any other front-end change.</p>
+    <ul>
+      <li>Serve <strong>AVIF or WebP</strong>, resized to the size actually displayed. ShortPixel, or the image CDN inside FlyingPress or LiteSpeed (QUIC.cloud), handles conversion.</li>
+      <li><strong>Never lazy-load the LCP image.</strong> Give it <code>fetchpriority="high"</code> and preload it on templates where it is always the same.</li>
+      <li>Every image gets <code>width</code> and <code>height</code> attributes so the browser reserves space and CLS stays at zero.</li>
+      <li>Replace hero background videos with a poster image, or load the video after interaction.</li>
+    </ul>
+    <div class="code"><span class="lbl">hero image markup</span><button data-copy>Copy</button><pre>&lt;img src="/wp-content/uploads/hero-1600.avif"
+     srcset="/wp-content/uploads/hero-800.avif 800w,
+             /wp-content/uploads/hero-1600.avif 1600w"
+     sizes="100vw"
+     width="1600" height="900"
+     fetchpriority="high"
+     decoding="async"
+     alt="Describe the image"&gt;</pre></div>
+    <p>WordPress already adds <code>fetchpriority="high"</code> to the first large content image in many cases. Builders and sliders often break that, so check the rendered HTML, not the editor.</p>
+
+    <h2 id="fonts"><span class="n">09</span>Fonts</h2>
+    <ul>
+      <li><strong>Self-host</strong> fonts. No calls to Google Fonts at runtime (also better for GDPR).</li>
+      <li>Use <strong>WOFF2</strong> only, and a variable font if you need several weights.</li>
+      <li>Load 2 families at most, and preload only the one used above the fold.</li>
+      <li><code>font-display: swap</code>, plus a size-adjusted fallback to reduce the layout shift on swap.</li>
+    </ul>
+    <div class="code"><span class="lbl">head + css</span><button data-copy>Copy</button><pre>&lt;link rel="preload" href="/wp-content/themes/child/fonts/inter-var.woff2"
+      as="font" type="font/woff2" crossorigin&gt;
+
+@font-face {
+  font-family: "Inter";
+  src: url("/wp-content/themes/child/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}</pre></div>
+
+    <h2 id="cdn"><span class="n">10</span>Cloudflare edge</h2>
+    <p>A CDN serves static files from a location near the visitor. Caching the HTML at the edge as well is what turns a 600 ms TTFB in another continent into 50 to 100 ms.</p>
+    <ul>
+      <li><strong>Option A, APO:</strong> Cloudflare's Automatic Platform Optimization for WordPress. A paid add-on on the Free plan, included on paid plans. Handles HTML caching and purging through the Cloudflare plugin.</li>
+      <li><strong>Option B, Cache Rules:</strong> cache HTML for anonymous visitors with a rule that bypasses cache when WordPress or WooCommerce cookies are present.</li>
+      <li>Turn on Brotli, HTTP/3, Early Hints and Tiered Cache.</li>
+      <li>Turn <strong>off</strong> Rocket Loader and Cloudflare's minification if your cache plugin already handles JS. Doing it twice causes bugs.</li>
+    </ul>
+    <div class="code"><span class="lbl">cloudflare cache rule: bypass expression</span><button data-copy>Copy</button><pre>(http.cookie contains "wordpress_logged_in_")
+or (http.cookie contains "woocommerce_items_in_cart")
+or (http.cookie contains "wp_woocommerce_session_")
+or (http.request.uri.path contains "/wp-admin")
+or (http.request.uri.path contains "/cart")
+or (http.request.uri.path contains "/checkout")
+or (http.request.uri.path contains "/my-account")</pre></div>
+    <p>Set this as a "Bypass cache" rule placed above an "Eligible for cache" rule for the rest of the hostname, with an edge TTL you are comfortable with and a purge on publish.</p>
+    <p>Long browser cache for static files, if your host does not set it already:</p>
+    <div class="code"><span class="lbl">.htaccess (Apache / LiteSpeed)</span><button data-copy>Copy</button><pre>&lt;IfModule mod_expires.c&gt;
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+&lt;/IfModule&gt;</pre></div>
+    <div class="code"><span class="lbl">nginx</span><button data-copy>Copy</button><pre>location ~* \.(avif|webp|jpg|jpeg|png|svg|woff2|css|js)$ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+    access_log off;
+}</pre></div>
+
+    <h2 id="database"><span class="n">11</span>Database and cron</h2>
+    <h3>Autoloaded options</h3>
+    <p>Every request loads all autoloaded rows from <code>wp_options</code>. Old plugins leave junk there, and a few MB of autoload slows down every uncached page. Site Health flags it, and WP-CLI shows the real size:</p>
+    <div class="code"><span class="lbl">wp-cli</span><button data-copy>Copy</button><pre><span class="c"># Total autoload size in bytes (aim for under ~800 KB)</span>
+wp db query "SELECT SUM(LENGTH(option_value)) FROM $(wp db prefix)options WHERE autoload IN ('yes','on','auto','auto-on');"
+
+<span class="c"># The 20 biggest autoloaded options</span>
+wp db query "SELECT option_name, LENGTH(option_value) AS bytes FROM $(wp db prefix)options WHERE autoload IN ('yes','on','auto','auto-on') ORDER BY bytes DESC LIMIT 20;"
+
+<span class="c"># Clean expired transients and old revisions</span>
+wp transient delete --expired
+wp post delete $(wp post list --post_type='revision' --format=ids) --force</pre></div>
+    <p>Back up before deleting anything. For leftovers from uninstalled plugins, set autoload to off rather than deleting until you are sure.</p>
+    <h3>Real cron instead of WP-Cron</h3>
+    <p>WP-Cron runs on page visits, which adds load to real requests and misses schedules on quiet sites. Disable it and let the server run it.</p>
+    <div class="code"><span class="lbl">wp-config.php</span><button data-copy>Copy</button><pre>define( 'DISABLE_WP_CRON', true );
+define( 'WP_POST_REVISIONS', 10 );
+define( 'EMPTY_TRASH_DAYS', 14 );</pre></div>
+    <div class="code"><span class="lbl">server crontab (every 5 minutes)</span><button data-copy>Copy</button><pre>*/5 * * * * cd /path/to/site &amp;&amp; wp cron event run --due-now --quiet</pre></div>
+
+    <h2 id="woo"><span class="n">12</span>WooCommerce rules</h2>
+    <p>Stores need a few extra rules, or caching will show the wrong cart to the wrong person.</p>
+    <ul>
+      <li>Never cache <code>/cart</code>, <code>/checkout</code>, <code>/my-account</code>, or any request with the <code>woocommerce_items_in_cart</code> or <code>wp_woocommerce_session_</code> cookies. Good cache plugins do this automatically, check anyway.</li>
+      <li>Redis is not optional for stores. Cart and session work is all uncached PHP.</li>
+      <li>Unload WooCommerce scripts and styles on content pages that do not sell anything.</li>
+      <li>Keep checkout lean: no sliders, no chat widget, no heavy upsell scripts on that page.</li>
+      <li>Turn on High-Performance Order Storage (HPOS) if every extension supports it.</li>
+    </ul>
+
+    <h2 id="checklist"><span class="n">13</span>Launch checklist</h2>
+    <ul class="checklist">
+      <li>Baseline recorded for key templates (PSI field data + WebPageTest)</li>
+      <li>PHP 8.3 or 8.4, OPcache on, HTTP/3 on</li>
+      <li>Uncached TTFB under 0.8 s on the main templates</li>
+      <li>Redis object cache connected</li>
+      <li>One page cache only, preload running</li>
+      <li>Used-CSS and delayed JS tested on every template, mobile menu works</li>
+      <li>Unused plugin assets unloaded per page</li>
+      <li>LCP image not lazy-loaded, has fetchpriority high and dimensions</li>
+      <li>All images AVIF or WebP, sized correctly</li>
+      <li>Fonts self-hosted, WOFF2, one preload</li>
+      <li>Cloudflare HTML caching with cookie bypass, no double minification</li>
+      <li>Autoload under ~800 KB, revisions capped, server cron on</li>
+      <li>Cart, checkout and account excluded from every cache layer</li>
+      <li>Re-test after 28 days, when Search Console field data catches up</li>
+    </ul>
+
+    <div class="cta">
+      <h3>Want this done on your site?</h3>
+      <p>I run this stack on WordPress, WooCommerce and Elementor sites, with a before and after report on real Core Web Vitals.</p>
+      <a class="btn" href="../index.html#contact">Request a speed audit</a>
+    </div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Tony Chadrawy · builtbytony · Pikora Group</div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var pre = b.parentElement.querySelector('pre');
+    var txt = pre.innerText;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () {});
+    }
+  });
+});
+</script>
+</body>
+</html>
